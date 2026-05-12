@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CrowdCount — Occupancy Monitor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="new.css"/>
+</head>
+<body>
+
+  <!-- ░░ ALERT FLASH ░░ -->
+  <div class="alert-flash" id="alertFlash"></div>
+
+  <!-- ░░ NAVBAR ░░ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#" onclick="showPage('home')">
+        Crowd<span>Count</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active" data-page="home"    onclick="showPage('home')">Home</a></li>
+        <li><a href="#" class="nav-link" data-page="monitor" onclick="showPage('monitor')">Monitor</a></li>
+        <li><a href="#" class="nav-link" data-page="about"   onclick="showPage('about')">About</a></li>
+        <li><a href="#" class="nav-link" data-page="feedback" onclick="showPage('feedback')">Feedback</a></li>
+      </ul>
+
+      <!-- Burger -->
+      <button class="burger" id="burgerBtn" aria-label="Toggle menu" onclick="toggleBurger()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" class="mob-link" onclick="showPage('home');    closeBurger()">Home</a>
+      <a href="#" class="mob-link" onclick="showPage('monitor'); closeBurger()">Monitor</a>
+      <a href="#" class="mob-link" onclick="showPage('about');   closeBurger()">About</a>
+      <a href="#" class="mob-link" onclick="showPage('feedback');closeBurger()">Feedback</a>
+    </div>
+  </nav>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <!-- PAGE: HOME                           -->
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <main class="page active" id="page-home">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-beans">
+        <span class="bean b1">☕</span>
+        <span class="bean b2">☕</span>
+        <span class="bean b3">☕</span>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to</p>
+        <h1 class="hero-title">Crowd<em>Count</em></h1>
+        <p class="hero-sub">
+          In simple tap, count every people<br>
+          and customer.
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn-primary" onclick="showPage('monitor')">Open Monitor →</button>
+          <button class="btn-ghost"   onclick="showPage('about')">Learn More</button>
+        </div>
+      </div>
+      <div class="hero-card-preview">
+        <div class="preview-pill green">32 / 40 — All Clear ✓</div>
+        <div class="preview-pill orange">38 / 40 — ⚠ Alert Staff</div>
+        <div class="preview-pill red">40 / 40 — 🚨 Full Stop</div>
+      </div>
+    </section>
+
+    <!-- Features strip -->
+    <section class="features">
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-icon">☕</div>
+          <h3>One-Tap Tracking</h3>
+          <p>Entry and exit in a single tap. <br>No counting heads, no clipboards, no stress.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🔥</div>
+          <h3>Fire Code Safe</h3>
+          <p>Set your legal limit once. CrowdCount screams before you hit it — not after.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">📋</div>
+          <h3>Activity Log</h3>
+          <p>Timestamped history of every entry and exit.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">💬</div>
+          <h3>Feedback</h3>
+          <p>Leave comments, ideas, or feelings. Your voice shapes how CrowdCount evolves.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  
+  <main class="page" id="page-monitor">
+    <div class="monitor-wrap">
+
+      <div class="section-header">
+        <h2>Occupancy Monitor</h2>
+        <p>Real-time crowd tracking for your venue</p>
+      </div>
+
+      <!-- Big Counter -->
+      <div class="counter-card" id="counterCard">
+        <div class="counter-glow" id="counterGlow"></div>
+        <div class="count-label">Current Occupancy</div>
+        <div class="count-display" id="countDisplay">
+          <span id="currentCount">0</span>
+          <span class="separator"> / </span>
+          <span class="max-val" id="maxDisplay">—</span>
+        </div>
+        <div class="pct-badge" id="pctBadge">0%</div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Status Banner -->
+      <div class="status-banner" id="statusBanner">
+        <span class="dot"></span>
+        <span id="statusText">Set your max capacity below to begin</span>
+      </div>
+
+      <!-- Entry / Exit buttons -->
+      <div class="action-row">
+        <button class="btn-action btn-entry" id="btnEntry" onclick="handleEntry()" disabled>
+          <span class="btn-main-label">+ ENTRY</span>
+          <span class="btn-sub">Customer enters</span>
+        </button>
+        <button class="btn-action btn-exit" id="btnExit" onclick="handleExit()" disabled>
+          <span class="btn-main-label">− EXIT</span>
+          <span class="btn-sub">Customer leaves</span>
+        </button>
+      </div>
+
+      <!-- Capacity Setup -->
+      <div class="setup-card">
+        <div class="setup-title">Fire Code Capacity Settings</div>
+        <div class="setup-row">
+          <input class="capacity-input" id="capacityInput" type="number" min="1" max="9999" placeholder="Enter Max Capacity e.g 40" />
+          <button class="btn-set" onclick="setCapacity()">Set Limit</button>
+          <button class="btn-reset-sm" onclick="resetAll()">Reset</button>
+        </div>
+        <p class="setup-hint">Tip: Press <kbd>+</kbd> / <kbd>−</kbd> on your keyboard for quick taps.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="statEntries">0</div>
+          <div class="stat-lbl">Total Entries</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statExits">0</div>
+          <div class="stat-lbl">Total Exits</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statAvail">—</div>
+          <div class="stat-lbl">Available</div>
+        </div>
+      </div>
+
+      <!-- Log -->
+      <div class="log-card">
+        <div class="log-header">
+          <span class="log-title">Activity Log</span>
+          <button class="log-clear" onclick="clearLog()">Clear</button>
+        </div>
+        <div class="log-list" id="logList">
+          <div class="log-empty">No activity yet</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <!-- PAGE: ABOUT                          -->
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <main class="page" id="page-about">
+    <div class="about-wrap">
+
+      <div class="section-header">
+        <h2>CrowdCount?</h2>
+        <p>"Everything you need to know about what we do and how it works"</p>
+      </div>
+
+      <!-- What is it -->
+      <div class="about-block">
+        <div class="about-icon">☕</div>
+        <div class="about-text">
+          <h3>What is CrowdCount?</h3>
+          <p>CrowdCount is a real-time occupancy monitoring tool built specifically for small venue managers — coffee shops, restaurants, boutiques, and studios. It replaces the exhausting manual head-count with a simple, color-coded digital counter that alerts your staff <em>before</em> your fire code limit is reached.</p>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <div class="about-icon">🎯</div>
+        <div class="about-text">
+          <h3>Who is it for?</h3>
+          <p>Are you the <strong>someone</strong> who's juggling orders, staff, and compliance all at once. If you've ever had to manually count heads during a rush, or worried about an inspector walking in, then, this is built for you.</p>
+        </div>
+      </div>
+
+      <div class="about-divider">How to Use the Monitor</div>
+
+      <ol class="how-list">
+        <li>
+          <span class="how-num">01</span>
+          <div>
+            <strong>Set your maximum capacity</strong>
+            <p>Enter your limit in the Capacity Settings field and tap "Set Limit". This is the ceiling CrowdCount will never let you cross silently.</p>
+          </div>
+        </li>
+        <li>
+          <span class="how-num">02</span>
+          <div>
+            <strong>Tap + ENTRY when a customer walks in</strong>
+            <p>The counter increments by one. The color stays <span class="pill-green">green</span> while occupancy is below 85% of the limit.</p>
+          </div>
+        </li>
+        <li>
+          <span class="how-num">03</span>
+          <div>
+            <strong>Watch for the orange warning</strong>
+            <p>At <strong>85% capacity</strong>, the monitor turns <span class="pill-orange">orange</span> and a staff alert appears. This is your heads-up — prepare to manage entry.</p>
+          </div>
+        </li>
+        <li>
+          <span class="how-num">04</span>
+          <div>
+            <strong>Red means STOP</strong>
+            <p>At <strong>100% capacity</strong>, the monitor flashes <span class="pill-red">red</span>, the screen shakes, and an unmistakable full-stop alert fires. Do not let anyone else in until someone exits.</p>
+          </div>
+        </li>
+        <li>
+          <span class="how-num">05</span>
+          <div>
+            <strong>Tap − EXIT when a customer leaves</strong>
+            <p>The counter decrements and status updates immediately. As space opens up, the color returns to safe levels.</p>
+          </div>
+        </li>
+        <li>
+          <span class="how-num">06</span>
+          <div>
+            <strong>Review the Activity Log</strong>
+            <p>Every entry and exit is timestamped in the log. Use this during inspections or end-of-day reviews to confirm compliance.</p>
+          </div>
+        </li>
+      </ol>
+
+    </div>
+  </main>
+
+
+  <!--FEEDBACK-->
+  
+  <main class="page" id="page-feedback">
+    <div class="feedback-wrap">
+
+      <div class="section-header">
+        <h2> Your Thoughts?</h2>
+        <p>Your comments, ideas, and feelings help us make better improvement for future purposes.</p>
+      </div>
+
+      <!-- Feedback form -->
+      <div class="fb-form-card" id="fbFormCard">
+
+        <div class="fb-field">
+          <label for="fbMessage">Your Message</label>
+          <textarea id="fbMessage" rows="4" placeholder="Make anonymous message for us..."></textarea>
+          <span class="char-count" id="charCount">0 / 300</span>
+        </div>
+
+        <div class="fb-field">
+        
+          <label for="fbRating"> Rating</label>
+            <div class="star-row" id="starRow">
+            <span class="star" data-val="1" onclick="setRating(1)">★</span>
+            <span class="star" data-val="2" onclick="setRating(2)">★</span>
+            <span class="star" data-val="3" onclick="setRating(3)">★</span>
+            <span class="star" data-val="4" onclick="setRating(4)">★</span>
+            <span class="star" data-val="5" onclick="setRating(5)">★</span>
+          </div>
+            <button class="btn-primary full" onclick="submitFeedback()">Submit Feedback</button>\
+        </div>
+      </div>
+
+      <!-- Success message -->
+      <div class="fb-success" id="fbSuccess" style="display:none">
+        <div class="success-icon"></div>
+        <h3>Thank you!</h3>
+        <button class="btn-ghost" onclick="resetFeedbackForm()">Submit Another</button>
+      </div>
+
+      <!-- Feedback list -->
+      <div class="fb-list-wrap" id="fbListWrap" style="display:none">
+        <div class="fb-list-header">Recent Feedback</div>
+        <div id="fbList"></div>
+      </div>
+
+    </div>
+</main>
+
+  <script src="new.js"></script>
+</body>
+</html>
