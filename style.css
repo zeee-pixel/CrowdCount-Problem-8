@@ -181,7 +181,6 @@ kbd {
   align-items: center;
   justify-content: center;
   padding: 80px 24px 60px;
-  text-align: center;
   background: linear-gradient(160deg, var(--espresso) 0%, var(--roast) 55%, var(--bark) 100%);
   position: relative;
   overflow: hidden;
@@ -227,10 +226,10 @@ kbd {
 .hero-title em { color: var(--latte); font-style: italic; }
 
 .hero-sub {
+  text-align: end;
   font-size: 1.05rem;
-  color: rgba(245,239,230,0.7);
+  color: rgba(137, 119, 94, 0.7);
   line-height: 1.7;
-  max-width: 520px;
   margin-bottom: 40px;
 }
 
@@ -242,12 +241,7 @@ kbd {
   margin-bottom: 52px;
 }
 
-.hero-card-preview {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
+
 .preview-pill {
   font-family: 'DM Mono', monospace;
   font-size: 0.72rem;
@@ -281,7 +275,7 @@ kbd {
   transition: transform 0.2s;
 }
 .feat-card:hover { transform: translateY(-3px); }
-.feat-icon { font-size: 1.8rem; margin-bottom: 12px; }
+
 .feat-card h3 {
   font-size: 1.05rem;
   margin-bottom: 8px;
@@ -308,9 +302,9 @@ kbd {
   font-style: italic;
 }
 
-/* ═══════════════════════════════════════════
-   MONITOR PAGE
-═══════════════════════════════════════════ */
+
+   /*MONITOR PAGE*/
+
 #page-monitor { background: var(--cream); padding: 60px 16px 80px; }
 
 .monitor-wrap {
@@ -432,6 +426,7 @@ kbd {
   50%      { opacity: 0.35; transform: scale(0.75); }
 }
 
+
 /* Action buttons */
 .action-row {
   display: grid;
@@ -463,9 +458,7 @@ kbd {
   opacity: 0;
   transition: opacity 0.12s;
 }
-.btn-action:active::after { opacity: 0.08; }
-.btn-action:active { transform: scale(0.96); }
-.btn-action:disabled { opacity: 0.35; cursor: not-allowed; }
+
 
 .btn-main-label { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 700; line-height: 1; }
 .btn-sub {

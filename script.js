@@ -35,7 +35,6 @@ function closeBurger() {
 }
 
 // Set capacity
-let maxCapacity = 40; // default max capacity
 function setCapacity() {
   const input = document.getElementById('capacityInput');
   const value = parseInt(input.value);
@@ -103,6 +102,7 @@ function updateOccupancy(count) {
   document.getElementById('currentCount').textContent = count;
   document.getElementById('statEntries').textContent = totalEntries;
   document.getElementById('statExits').textContent = totalExits;
+  document.getElementById('statAvail').textContent = maxCapacity - count;
 
   // Calculate percentage
   const percent = maxCapacity ? Math.round((count / maxCapacity) * 100) : 0;
@@ -178,11 +178,7 @@ function clearLog() {
 // Feedback form
 let starRating = 0;
 
-function selectMood(button) {
-  document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
-  button.classList.add('selected');
-  selectedMood = button.dataset.mood;
-}
+
 
 function setRating(val) {
   starRating = val;
@@ -192,9 +188,6 @@ function setRating(val) {
 }
 
 function submitFeedback() {
-  const name = document.getElementById('fbName').value.trim();
-  const role = document.getElementById('fbRole').value;
-  const category = document.getElementById('fbCategory').value;
   const message = document.getElementById('fbMessage').value.trim();
   const rating = starRating;
 
@@ -203,48 +196,55 @@ function submitFeedback() {
     return;
   }
 
-  // Save feedback (here, just show in recent list)
+  // Create feedback item
   const feedbackItem = document.createElement('div');
   feedbackItem.className = 'fb-entry';
 
   feedbackItem.innerHTML = `
     <div class="fb-entry-top">
-      <div class="fb-entry-name">${name || 'Anonymous'}</div>
-      <div class="fb-entry-role">${role || 'N/A'}</div>
       <div class="fb-entry-time">${new Date().toLocaleString()}</div>
     </div>
-    <div class="fb-entry-cat">${category || 'General'}</div>
+
     <div class="fb-entry-msg">${message}</div>
-    <div class="fb-stars">${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}</div>
+
+    <div class="fb-stars">
+      ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}
+    </div>
   `;
+
+  // Show feedback list
+  document.getElementById('fbListWrap').style.display = 'block';
+
+  // Add to top of list
   const list = document.getElementById('fbList');
   list.insertBefore(feedbackItem, list.firstChild);
 
-  // Show success message
+  // Hide form and show success
   document.getElementById('fbFormCard').style.display = 'none';
   document.getElementById('fbSuccess').style.display = 'block';
 
-  // Reset form
+  // Reset inputs
   resetFeedbackForm();
 }
 
 function resetFeedbackForm() {
-  document.getElementById('fbName').value = '';
-  document.getElementById('fbRole').value = '';
-  document.getElementById('fbCategory').value = '';
   document.getElementById('fbMessage').value = '';
-  document.getElementById('charCount').textContent = '0 / 300';
+  document.getElementById('charCount').textContent = '0 / 500';
+
   starRating = 0;
-  document.querySelectorAll('#starRow .star').forEach(star => star.classList.remove('lit'));
-  selectedMood = '';
-  document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+
+  document.querySelectorAll('#starRow .star').forEach(star => {
+    star.classList.remove('lit');
+  });
+
   document.getElementById('fbFormCard').style.display = 'flex';
   document.getElementById('fbSuccess').style.display = 'none';
 }
+
 
 // Update character count
 document.getElementById('fbMessage').addEventListener('input', () => {
   const msg = document.getElementById('fbMessage').value;
   const countSpan = document.getElementById('charCount');
-  countSpan.textContent = `${msg.length} / 300`;
+  countSpan.textContent = `${msg.length} / 500`;
 });
