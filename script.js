@@ -50,7 +50,6 @@ function setCapacity() {
 
 // Reset all counters and logs
 function resetAll() {
-  maxCapacity = 40;
   document.getElementById('capacityInput').value = '';
   document.getElementById('maxDisplay').textContent = '—';
   updateOccupancy(0);
@@ -177,9 +176,6 @@ function clearLog() {
 
 // Feedback form
 let starRating = 0;
-
-
-
 function setRating(val) {
   starRating = val;
   document.querySelectorAll('#starRow .star').forEach(star => {
